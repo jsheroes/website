@@ -1,6 +1,6 @@
 ---
 name: "Vlad Ionescu"
-role: "organizer"
+role: "volunteer"
 title: "Organizer"
 photo: "../../images/people/vlad-ionescu.png"
 links: { linkedin: "https://www.linkedin.com/in/vlad-mihai-ionescu-a44860131/" }

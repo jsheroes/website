@@ -72,7 +72,6 @@ export const flipWall = {
   revealAll: "Reveal all",
   hideAll: "Hide all",
   watchHighlights: "Watch the highlights",
-  footerLead: `Edition #${event.edition} is next.`,
   footerHighlight: `Be in the ${event.year} photo.`,
 };
 
