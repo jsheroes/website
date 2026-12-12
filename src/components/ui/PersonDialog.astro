@@ -30,6 +30,10 @@ const links = describeLinks(person.data.links ?? []);
 const role = person.data.company
   ? `${person.data.title} @ ${person.data.company}`
   : person.data.title;
+
+// Keep the photo's own proportions: a fixed square would crop the sides of landscape photos.
+const { width, height } = person.data.photo;
+const photoHeight = Math.round((250 * height) / width);
 ---
 
 <dialog
@@ -44,7 +48,7 @@ const role = person.data.company
           src={person.data.photo}
           alt=""
           width={250}
-          height={250}
+          height={photoHeight}
           densities={[1.5, 2]}
           class="h-auto w-[10rem] bg-[var(--plate,var(--color-tint-yellow))] md:w-[15.5rem]"
         />
