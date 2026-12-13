@@ -71,7 +71,7 @@ export const BRONZE_PACKAGE: Package = {
 export const SUPPORTER_PACKAGE: Package = {
   name: "Supporter",
   price: 2000,
-  color: "rule",
+  color: "accent-blue",
   description:
     "Alternative for the bronze package for companies interested in getting tickets for employees",
   benefits: ["5tickets", "spotlight"],
