@@ -3,7 +3,8 @@ author: alex-moldovan-organizer
 title: Reflecting on the role of communities in the age of AI
 published: Dec 14, 2026
 tags: ["general"]
-summary: A look back at our community's journey into the AI world over the past 12 months
+summary: A look back at our community's journey over the past 12 months
+highlight: communities
 ---
 
 In periods of rapid evolution, we have fewer moments for introspection and analysis, so I thought the end of the year might be a good time to look back at our community's journey into the AI world over the past 12 months.

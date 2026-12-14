@@ -49,6 +49,8 @@ const blog = defineCollection({
     title: z.string(),
     published: z.coerce.date(),
     summary: z.string().optional(),
+    /** The word of the title to underline; the last one when missing. */
+    highlight: z.string().optional(),
     author: reference("people"),
     tags: z
       .array(reference("tags"))
