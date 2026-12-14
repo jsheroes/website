@@ -64,17 +64,15 @@
     }
   }
 
-  /*
-    The strip revealed by overscroll is painted with html's background. The page
-    ends on the black-pearl footer, so turn it black-pearl at the very end of the
-    scroll: the timeline clamps past 100%, which holds it through a bottom bounce,
-    while a top bounce (before 0%) stays paper. Not gated on reduced motion: it is
-    a 2px colour step, not movement. Without scroll-driven animations the strip
-    just stays paper.
-  */
+  /* Overscroll shows html's background: turn it black-pearl (the footer) in the
+     last 2px of scroll; the timeline clamps, so only a bottom bounce is dark.
+     Longhands on purpose: the build minifier merges `animation` + `animation-timeline`
+     into a shorthand browsers reject, so it would silently never run. */
   @supports (animation-timeline: scroll()) {
     html {
-      animation: overscroll-bottom linear both;
+      animation-name: overscroll-bottom;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: scroll(root block);
       animation-range: calc(100% - 2px) 100%;
     }

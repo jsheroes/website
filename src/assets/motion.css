@@ -198,25 +198,23 @@
   }
 }
 
-/*
-  Stair corners (BaseLayout). Pinned to the viewport corner so they hold still
-  while the page is pulled past the top, yet they still leave with the page on
-  a normal scroll. `fixed` alone never leaves, so a scroll timeline slides each
-  one up by the distance scrolled (1:1, then it stays off-screen). The timeline
-  clamps at 0, so overscroll above the top leaves them in the corner.
-  Without scroll-driven animations, or with reduced motion, they fall back to
-  `absolute`: they ride with the page, and just bounce with it.
-  --corner is the motif's own size in px (9 cells), set where it's used.
-*/
+/* Stair corners (BaseLayout): `fixed` holds the corner on a top overscroll, and a
+   scroll timeline slides them up 1:1 so they still leave with the page. Falls back
+   to `absolute` without scroll-driven animations or with reduced motion.
+   --corner is the motif's own size in px. */
 .stair-corner {
   position: absolute;
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: scroll()) {
+    /* Longhands on purpose: the minifier merges `animation` + `animation-timeline`
+       into a shorthand browsers reject (see base.css). */
     .stair-corner {
       position: fixed;
-      animation: stair-corner-leave linear both;
+      animation-name: stair-corner-leave;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: scroll(root block);
       animation-range: 0 var(--corner);
     }
