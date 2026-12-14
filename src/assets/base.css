@@ -53,7 +53,6 @@
     color: var(--color-black-pearl);
     background-color: var(--color-paper);
     line-height: 1.5;
-    /* overscroll-behavior-y: none; */
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
