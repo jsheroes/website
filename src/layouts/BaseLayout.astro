@@ -2,6 +2,7 @@
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
 import ScrollToTop from "../components/ScrollToTop.astro";
+import Motif from "../components/ui/Motif.astro";
 import { ClientRouter } from "astro:transitions";
 import Analytics from "@vercel/analytics/astro";
 
@@ -20,6 +21,8 @@ export interface Props {
   image?: string;
   /** "article" for blog posts. */
   type?: "website" | "article";
+  /** Adds the stair-corner motifs to the top corners (see .stair-corner). Off by default: only the home page wants them. */
+  stairCorners?: boolean;
 }
 
 const {
@@ -27,6 +30,7 @@ const {
   description = `JSHeroes turns ten: a community-organized JavaScript conference in ${event.venue.city}, Romania. Two days of talks, quality networking and good vibes, ${event.dates}.`,
   image,
   type = "website",
+  stairCorners = false,
 } = Astro.props as Props;
 
 // "Page · JSHeroes", unless the page title already names the event.
@@ -116,6 +120,42 @@ const ogImageAlt =
       Skip to content
     </a>
     <Navbar />
+    <!-- Stair corners live in the page margin, so they only appear where the
+         margin is wide enough to hold them. They hold the viewport corner during
+         overscroll but leave with the page on a normal scroll (see .stair-corner
+         in assets/motion.css; --corner is the motif's size). z-10 keeps them above
+         page sections (the hero's opaque background would hide them) and below the
+         navbar and scroll-to-top button. -->
+    {stairCorners && (
+      <>
+        <Motif
+          name="st_brand"
+          cell={6}
+          class="stair-corner pointer-events-none top-0 left-0 z-10 hidden [--corner:54px] xl:block 3xl:hidden"
+          loading="eager"
+        />
+        <Motif
+          name="st_brand"
+          cell={6}
+          flip
+          class="stair-corner pointer-events-none top-0 right-0 z-10 hidden [--corner:54px] xl:block 3xl:hidden"
+          loading="eager"
+        />
+        <Motif
+          name="st_brand"
+          cell={12}
+          class="stair-corner pointer-events-none top-0 left-0 z-10 hidden [--corner:108px] 3xl:block"
+          loading="eager"
+        />
+        <Motif
+          name="st_brand"
+          cell={12}
+          flip
+          class="stair-corner pointer-events-none top-0 right-0 z-10 hidden [--corner:108px] 3xl:block"
+          loading="eager"
+        />
+      </>
+    )}
     <slot />
     <ScrollToTop />
     <Footer />

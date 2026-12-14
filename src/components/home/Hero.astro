@@ -20,34 +20,6 @@ const sideClusters = [
 >
   <!-- Natural height at every size, so the speakers start right below it on tall screens. -->
   <div class="flex flex-col">
-    <!-- Stair corners live in the page margin, so they only appear where the margin is wide enough to hold them. -->
-    <Motif
-      name="st_brand"
-      cell={6}
-      class="absolute top-0 left-0 hidden xl:block 3xl:hidden"
-      loading="eager"
-    />
-    <Motif
-      name="st_brand"
-      cell={6}
-      flip
-      class="absolute top-0 right-0 hidden xl:block 3xl:hidden"
-      loading="eager"
-    />
-    <Motif
-      name="st_brand"
-      cell={12}
-      class="absolute top-0 left-0 hidden 3xl:block"
-      loading="eager"
-    />
-    <Motif
-      name="st_brand"
-      cell={12}
-      flip
-      class="absolute top-0 right-0 hidden 3xl:block"
-      loading="eager"
-    />
-
     <!-- Full cluster from xl, positioned on the 1440 design grid. Scaled 20%
          smaller, anchored so the top barely moves (already cleared the nav)
          and nearly all the shrink comes out of the bottom: real browsers render the fluid heading a little
