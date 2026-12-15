@@ -92,12 +92,7 @@ let front;
 if (mode === "update") {
   front = updateFrontmatter(current, managed);
 } else {
-  front = [
-    "---",
-    ...managed.map(([, block]) => block),
-    "draft: true",
-    "---",
-  ]
+  front = ["---", ...managed.map(([, block]) => block), "draft: true", "---"]
     .filter(Boolean)
     .join("\n");
 }
@@ -123,7 +118,9 @@ if (process.env.GITHUB_OUTPUT) {
     `slug=${slug}\nname=${speaker.name.replace(/[\r\n]/g, " ")}\nhas_talk=${!!talk}\nmode=${mode}\n`,
   );
 }
-console.log(`${mode === "update" ? "Updated" : "Wrote"} ${[personFile, talk && talkFile, photoFile].filter(Boolean).join(", ")}`);
+console.log(
+  `${mode === "update" ? "Updated" : "Wrote"} ${[personFile, talk && talkFile, photoFile].filter(Boolean).join(", ")}`,
+);
 
 // ---- helpers ----
 // Rewrites the managed top-level keys of an existing entry where they are, adds

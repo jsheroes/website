@@ -18,7 +18,6 @@ const mcSlots = [
   ...Array.from({ length: Math.max(0, MC_SLOTS - mcs.length) }, () => null),
 ];
 const sketchArtists = hosts.filter((host) => host.data.title !== copy.mcTitle);
-
 ---
 
 <Section
@@ -59,7 +58,9 @@ const sketchArtists = hosts.filter((host) => host.data.title !== copy.mcTitle);
                 ?
               </span>
             </span>
-            <span class="mt-5 block text-xl leading-tight font-bold">{copy.tba}</span>
+            <span class="mt-5 block text-xl leading-tight font-bold">
+              {copy.tba}
+            </span>
             <span class="mt-0.5 block text-sm text-soft">{copy.mcLine}</span>
           </div>
         )}
