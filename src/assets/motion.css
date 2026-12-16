@@ -198,6 +198,35 @@
   }
 }
 
+/* Stair corners (BaseLayout): `fixed` holds the corner on a top overscroll, and a
+   scroll timeline slides them up 1:1 so they still leave with the page. Falls back
+   to `absolute` without scroll-driven animations or with reduced motion.
+   --corner is the motif's own size in px. */
+.stair-corner {
+  position: absolute;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    /* Longhands on purpose: the minifier merges `animation` + `animation-timeline`
+       into a shorthand browsers reject (see base.css). */
+    .stair-corner {
+      position: fixed;
+      animation-name: stair-corner-leave;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 var(--corner);
+    }
+
+    @keyframes stair-corner-leave {
+      to {
+        translate: 0 calc(var(--corner) * -1);
+      }
+    }
+  }
+}
+
 /* Print and save-as-PDF never scroll, so nothing would be revealed: show it all. */
 @media print {
   [data-reveal],
