@@ -9,7 +9,7 @@ links:
   - "https://lessonsofacto.com/"
   - "https://bsky.app/profile/twnsnd.com"
   - "https://www.linkedin.com/in/ryantownsend/"
-draft: true
+order: 8
 ---
 
 With over 20 years of experience in software engineering, including 10 years as a full-time CTO, Ryan Townsend is now making the web faster and more accessible to everyone as a Principal Product Manager at Cloudflare.
